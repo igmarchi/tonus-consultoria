@@ -546,9 +546,9 @@ nav{background:var(--navy);padding:0 52px;display:flex;align-items:center;justif
 .prova-top{max-width:640px;margin-bottom:48px;}
 .prova-top h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--navy);line-height:1.18;margin-bottom:16px;}
 .prova-top p{color:var(--muted);font-size:15px;line-height:1.8;}
-.clientes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:2px;background:rgba(27,58,92,.08);}
-.prova-cliente{background:#fff;padding:36px 34px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;}
-.pc-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#0d1117;}
+.clientes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:rgba(27,58,92,.08);}
+.prova-cliente{background:#fff;padding:36px 32px;display:grid;grid-template-columns:1fr;gap:20px;align-items:start;align-content:start;}
+.pc-logo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#0d1117;}
 .pc-nome-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .pc-nome{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:2px;}
 .pc-ig{display:inline-flex;align-items:center;gap:4px;font-size:11px;letter-spacing:.5px;color:var(--gold);font-weight:600;}
@@ -567,6 +567,7 @@ nav{background:var(--navy);padding:0 52px;display:flex;align-items:center;justif
   .prova-cliente{grid-template-columns:1fr;text-align:center;}
   .pc-logo{margin:0 auto;}
   .pc-tags{justify-content:center;}
+  .pc-nome-row{flex-direction:column;align-items:center;justify-content:center;}
 }
 
 /* ── ÍNDICES ───────────────────────────────────────────────────────── */
@@ -628,6 +629,37 @@ nav{background:var(--navy);padding:0 52px;display:flex;align-items:center;justif
 .nc-sm .nc-date{font-size:9px;color:rgba(13,17,23,.2);margin-top:11px;letter-spacing:1px;}
 
 /* ── BLOG (CONTEÚDO PRÓPRIO) ──────────────────────────────────────── */
+/* ── VÍDEOS (CONTA NA MESA · YOUTUBE) ──────────────────────────────── */
+.videos-home{background:#ECE5D8;padding:88px 52px;}
+.videos-home[hidden]{display:none;}
+.vh-top{max-width:1140px;margin:0 auto 36px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.vh-top h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--navy);line-height:1.18;margin:0;}
+.vh-top p{color:#4a5160;font-size:14px;line-height:1.7;max-width:56ch;margin-top:10px;}
+.vh-canal{color:var(--burg);font-size:11px;letter-spacing:2px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;}
+.vh-canal i{font-size:18px;color:#d92d20;}
+.vh-canal:hover{text-decoration:underline;}
+.vh-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.vh-grid.n1{grid-template-columns:1fr;max-width:760px;}
+.vh-grid.n2{grid-template-columns:1fr 1fr;max-width:940px;}
+.vh-card{background:#fff;border:1px solid #e2d9c8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+.vh-player{position:relative;aspect-ratio:16/9;background:var(--navy) center/cover no-repeat;cursor:pointer;border:0;padding:0;width:100%;display:block;}
+.vh-player::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,23,0) 55%,rgba(13,17,23,.55));transition:opacity .2s;}
+.vh-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(200,151,58,.95);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);transition:transform .15s;}
+.vh-play svg{margin-left:4px;}
+.vh-player:hover .vh-play,.vh-player:focus-visible .vh-play{transform:translate(-50%,-50%) scale(1.08);}
+.vh-player:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+.vh-dur{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(13,17,23,.82);color:#fff;font-size:11px;font-family:'DM Mono',monospace;padding:3px 7px;border-radius:4px;}
+.vh-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vh-info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.vh-tag{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:600;text-transform:uppercase;}
+.vh-info h3{font-size:16px;font-weight:500;color:var(--navy);line-height:1.4;margin:0;}
+.vh-grid.n1 .vh-info h3{font-size:19px;}
+.vh-cta{max-width:1140px;margin:30px auto 0;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:center;}
+.vh-cta span{font-size:15px;color:var(--navy);}
+.vh-cta a{background:var(--navy);color:var(--cream);padding:14px 24px;border-radius:8px;font-size:11px;letter-spacing:2px;font-weight:600;}
+.vh-cta a:hover{background:var(--burg);}
+@media (max-width:1024px){.videos-home{padding:64px 28px;}.vh-top h2{font-size:32px;}.vh-grid,.vh-grid.n2{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.videos-home{padding:48px 20px;}.vh-top h2{font-size:28px;}.vh-grid,.vh-grid.n2{grid-template-columns:1fr;}.vh-play{width:58px;height:58px;}}
 .blog-home{background:var(--navy);padding:80px 52px;}
 .blog-home-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
 .blog-home-top h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--cream);}
@@ -1168,6 +1200,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <a href="#servicos" role="menuitem">Onde atuamos</a>
     <a href="#confianca" role="menuitem">Clientes</a>
     <a href="#fundadores" role="menuitem">Quem somos</a>
+    <a href="#videos" role="menuitem">Vídeos</a>
     <a href="#blog" role="menuitem">Blog</a>
   </div>
   <a class="nav-cta" href="#contato" aria-label="Agendar diagnóstico gratuito" style="text-decoration:none;">AGENDAR DIAGNÓSTICO</a>
@@ -1182,6 +1215,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <a href="#servicos" onclick="closeMenu()">Onde atuamos</a>
   <a href="#confianca" onclick="closeMenu()">Clientes</a>
   <a href="#fundadores" onclick="closeMenu()">Quem somos</a>
+  <a href="#videos" onclick="closeMenu()">Vídeos</a>
   <a href="#blog" onclick="closeMenu()">Blog</a>
   <a class="nav-cta-mobile" href="#contato" onclick="closeMenu()" style="text-decoration:none;text-align:center;">AGENDAR MEU DIAGNÓSTICO GRATUITO</a>
 </div>
@@ -1394,8 +1428,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="prova-social" id="confianca" aria-labelledby="prova-title">
   <div class="prova-top">
     <div class="eyebrow" aria-hidden="true">Confiança real</div>
-    <h2 id="prova-title">Nossos primeiros clientes.</h2>
-    <p>A Tonus começou em julho de 2026. Preferimos mostrar dois casos reais do interior de SP, com nome e endereço, a inventar números bonitos. Esta lista cresce junto com a gente.</p>
+    <h2 id="prova-title">Nossos clientes.</h2>
+    <p>Negócios reais do interior de SP, com nome e endereço, que contam com a Tonus para organizar a gestão.</p>
   </div>
   <!-- DEPOIMENTO — quando o cliente mandar, apague as linhas <!- - e - -> em volta
        do bloco abaixo e troque FOTO, NOME, NEGÓCIO e o texto.
@@ -1414,20 +1448,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
          (do <div class="prova-cliente"> até o </div> que fecha ele) logo abaixo
          deste, dentro do mesmo .clientes-grid — o layout se ajusta sozinho. -->
     <div class="prova-cliente">
-      <img class="pc-logo" src="/clientes/no-grau-logo.png" alt="Logo da No Grau Estética Automotiva" loading="lazy" width="120" height="120">
+      <img class="pc-logo" src="/clientes/confeitaria-da-jo-logo.png" alt="Logo da Confeitaria da Jô" loading="lazy" width="120" height="120">
       <div>
         <div class="pc-nome-row">
-          <div class="pc-nome">No Grau — Estética Automotiva</div>
-          <a class="pc-ig" href="https://www.instagram.com/nograu_01/" target="_blank" rel="noopener noreferrer">
-            <i class="ti ti-brand-instagram" style="font-size:12px;"></i> @nograu_01
+          <div class="pc-nome">Confeitaria da Jô — Bolos e Doces Artesanais</div>
+          <a class="pc-ig" href="https://www.instagram.com/conf.da.jo/" target="_blank" rel="noopener noreferrer">
+            <i class="ti ti-brand-instagram" style="font-size:12px;"></i> @conf.da.jo
           </a>
         </div>
         <div class="pc-local">Santa Rita do Passa Quatro, SP</div>
-        <div class="pc-desde">CLIENTE DESDE AGOSTO DE 2026</div>
-        <p class="pc-desc">A empresa não tinha visibilidade nem controle do negócio. Desenvolvemos um sistema próprio de gestão para o dia a dia: cadastro de clientes, controle de estoque, gestão do trabalho e gestão financeira, tudo em um só lugar.</p>
         <div class="pc-tags">
-          <a href="/servicos/sistema-de-gestao-sob-medida.html">Sistema de Gestão Sob Medida</a>
-          <a href="/servicos/reestruturacao-operacional.html">Reestruturação Operacional</a>
+          <a href="/servicos/clientes-e-vendas.html">Clientes e Vendas</a>
           <a href="/servicos/gestao-financeira.html">Gestão Financeira</a>
         </div>
       </div>
@@ -1442,11 +1473,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           </a>
         </div>
         <div class="pc-local">Porto Ferreira, SP</div>
-        <div class="pc-desde">CLIENTE DESDE SETEMBRO DE 2026</div>
-        <p class="pc-desc">Loja de móveis tradicional, em atividade desde 1965, sem controle financeiro estruturado. Estruturamos a gestão financeira — fluxo de caixa, estoque, contas a pagar e receber — e um plano de ação em fases para modernizar a operação e aumentar as vendas.</p>
         <div class="pc-tags">
           <a href="/servicos/gestao-financeira.html">Gestão Financeira</a>
           <a href="/servicos/planejamento-estrategico.html">Planejamento Estratégico</a>
+        </div>
+      </div>
+    </div>
+    <div class="prova-cliente">
+      <img class="pc-logo" src="/clientes/morro-itatiaia-logo.png" alt="Logo do Morro Itatiaia" loading="lazy" width="120" height="120">
+      <div>
+        <div class="pc-nome-row">
+          <div class="pc-nome">Morro Itatiaia — Restaurante, Empório e Caldo de Cana</div>
+          <a class="pc-ig" href="https://www.instagram.com/morroitatiaia/" target="_blank" rel="noopener noreferrer">
+            <i class="ti ti-brand-instagram" style="font-size:12px;"></i> @morroitatiaia
+          </a>
+        </div>
+        <div class="pc-local">Santa Rita do Passa Quatro, SP</div>
+        <div class="pc-tags">
+          <a href="/servicos/diagnostico-empresarial.html">Diagnóstico Empresarial</a>
+          <a href="/servicos/gestao-financeira.html">Gestão Financeira</a>
+          <a href="/servicos/reestruturacao-operacional.html">Reestruturação Operacional</a>
         </div>
       </div>
     </div>
@@ -1457,7 +1503,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="numeros" aria-label="Números da Tonus">
   <div class="num-grid">
     <div class="num-item"><div class="num-n">90</div><div class="num-label">DIAS DE PLANO<br>COM OS SEUS NÚMEROS</div><div class="num-desc">Medindo de perto</div></div>
-    <div class="num-item"><div class="num-n">2</div><div class="num-label">NEGÓCIOS DA REGIÃO<br>EM ACOMPANHAMENTO</div><div class="num-desc">Desde agosto de 2026</div></div>
+    <div class="num-item"><div class="num-n">3</div><div class="num-label">NEGÓCIOS DA REGIÃO<br>EM ACOMPANHAMENTO</div><div class="num-desc">Lado a lado, todo mês</div></div>
     <div class="num-item"><div class="num-n">100<span style="font-size:.45em;">km</span></div><div class="num-label">EM VOLTA DE<br>PIRASSUNUNGA</div><div class="num-desc">Presencial ou por vídeo</div></div>
     <div class="num-item num-item-google">
       <div class="num-n">5,0</div>
@@ -1528,6 +1574,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="value-item" role="listitem"><div class="value-dot" aria-hidden="true"></div>Método com humanidade</div>
       <div class="value-item" role="listitem"><div class="value-dot" aria-hidden="true"></div>Resultado como evidência</div>
     </div>
+  </div>
+</section>
+
+<!-- VÍDEOS (CONTA NA MESA · YOUTUBE) — a lista de vídeos fica no script "VÍDEOS DO YOUTUBE", perto do fim do arquivo -->
+<section class="videos-home" id="videos" aria-labelledby="videos-title" hidden>
+  <div class="vh-top">
+    <div>
+      <div class="eyebrow" aria-hidden="true">Conta na Mesa · YouTube</div>
+      <h2 id="videos-title">Gestão explicada com números de verdade.</h2>
+      <p>Vídeos sobre o que mais pesa no dia a dia de MEIs e pequenas empresas, explicados pelo Igor sem economês.</p>
+    </div>
+    <a class="vh-canal" id="vhCanal" href="#" target="_blank" rel="noopener noreferrer" hidden><i class="ti ti-brand-youtube" aria-hidden="true"></i>VER TODOS NO YOUTUBE →</a>
+  </div>
+  <div class="vh-grid" id="vhGrid" role="list"></div>
+  <div class="vh-cta">
+    <span>Quer saber como isso afeta o seu negócio?</span>
+    <a href="#contato">AGENDE O SEU DIAGNÓSTICO →</a>
   </div>
 </section>
 
@@ -2386,6 +2449,54 @@ async function enviarAgendamento(e){
   document.getElementById('agendaFormWrap').style.display='none';
   document.getElementById('agendaOk').style.display='block';
 }
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   VÍDEOS DO YOUTUBE — seção "Conta na Mesa"
+   Para adicionar um vídeo: copie uma linha da lista, cole o link do
+   YouTube, o título, o tema e a duração. O mais recente vai em cima.
+   A home mostra os 3 primeiros. Sem nenhum vídeo, a seção some sozinha.
+════════════════════════════════════════════════════════════════════ */
+const CANAL_YOUTUBE = 'https://www.youtube.com/@TonusConsultoria';
+const VIDEOS = [
+  { link: 'https://youtu.be/Ewdvp7mbkYM', titulo: 'Fim da escala 6x1: o que muda na sua empresa', tema: 'Conta na Mesa', duracao: '' },
+  // { link: 'https://youtu.be/XXXXXXXXXXX', titulo: 'Título do vídeo', tema: 'Conta na Mesa', duracao: '12:34' },
+];
+(function(){
+  function idDe(link){
+    var m=String(link||'').match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(link)?link:'');
+  }
+  function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var lista=VIDEOS.map(function(v){return Object.assign({},v,{id:idDe(v.link)});}).filter(function(v){return v.id;}).slice(0,3);
+  var sec=document.getElementById('videos'); if(!sec) return;
+  var navs=document.querySelectorAll('a[href="#videos"]');
+  if(!lista.length){ navs.forEach(function(a){a.style.display='none';}); return; }
+  var grid=document.getElementById('vhGrid');
+  grid.className='vh-grid n'+lista.length;
+  grid.innerHTML=lista.map(function(v,i){
+    return '<article class="vh-card" role="listitem">'+
+      '<button type="button" class="vh-player" data-id="'+v.id+'" data-titulo="'+esc(v.titulo)+'" aria-label="Assistir: '+esc(v.titulo)+'" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/'+(lista.length===1?'maxresdefault':'hqdefault')+'.jpg)">'+
+        '<span class="vh-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#1B3A5C" d="M8 5v14l11-7z"/></svg></span>'+
+        (v.duracao?'<span class="vh-dur">'+esc(v.duracao)+'</span>':'')+
+      '</button>'+
+      '<div class="vh-info">'+(v.tema?'<span class="vh-tag">'+esc(v.tema)+'</span>':'')+'<h3>'+esc(v.titulo)+'</h3></div>'+
+    '</article>';
+  }).join('');
+  if(lista.length===1){ var img=new Image(); img.onload=function(){ if(img.naturalWidth<200){ var b=grid.querySelector('.vh-player'); if(b) b.style.backgroundImage='url(https://i.ytimg.com/vi/'+lista[0].id+'/hqdefault.jpg)'; } }; img.src='https://i.ytimg.com/vi/'+lista[0].id+'/maxresdefault.jpg'; }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.vh-player'); if(!b || b.querySelector('iframe')) return;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1';
+    f.title=b.dataset.titulo||'Vídeo da Tonus Consultoria';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen=true; f.loading='lazy';
+    b.innerHTML=''; b.style.cursor='default'; b.appendChild(f);
+    if(typeof gtag==='function') gtag('event','assistir_video',{video:b.dataset.titulo||b.dataset.id});
+  });
+  if(CANAL_YOUTUBE){ var c=document.getElementById('vhCanal'); c.href=CANAL_YOUTUBE; c.hidden=false; }
+  sec.hidden=false;
+})();
 </script>
 <script>
 /* ══ MEDIÇÃO (Google Analytics): cliques que importam ══════════════
