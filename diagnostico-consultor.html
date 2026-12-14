@@ -745,9 +745,12 @@ async function enviarResultadoPorEmail(){
   const { codigo, nome: nomeCliente } = gerarCodigoResultado();
 
   try{
+    // envia o login do consultor: a função só dispara e-mail para quem é da equipe Tonus
+    const sessao=(await db.auth.getSession())?.data?.session;
+    if(!sessao){ statusEl.style.background='#fdecea'; statusEl.style.color='#8c1d18'; statusEl.textContent='Sua sessão expirou. Entre de novo para enviar o resultado.'; return; }
     const resp=await fetch(EDGE_ENVIAR,{
       method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+SUPA_KEY},
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessao.access_token,'apikey':SUPA_KEY},
       body:JSON.stringify({
         diagnostico_id:diagnosticoAtualId||'',
         codigo,
