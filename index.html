@@ -479,6 +479,18 @@ nav{background:var(--navy);padding:0 52px;display:flex;align-items:center;justif
 .diag-tag{display:inline-block;margin-top:18px;font-size:9px;letter-spacing:2.5px;color:var(--gold);border-bottom:1px solid rgba(200,151,58,.4);padding-bottom:2px;}
 
 /* ── MÉTODO ────────────────────────────────────────────────────────── */
+/* ── VÍDEO INSTITUCIONAL ───────────────────────────────────────────── */
+.inst-video{background:var(--navy);padding:84px 52px;}
+.iv-wrap{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center;}
+.inst-video .eyebrow{color:var(--gold);}
+.iv-texto h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--cream);line-height:1.2;margin:0 0 16px;}
+.iv-texto p{color:rgba(247,244,239,.72);font-size:15px;line-height:1.8;margin:0 0 26px;}
+.iv-texto a.iv-cta{display:inline-block;background:var(--gold);color:var(--navy);padding:15px 26px;border-radius:8px;font-size:11px;letter-spacing:2px;font-weight:700;}
+.iv-texto a.iv-cta:hover{background:var(--cream);}
+.iv-player{border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);}
+.iv-player .vh-player{border-radius:0;}
+@media (max-width:1024px){.inst-video{padding:64px 28px;}.iv-wrap{grid-template-columns:1fr;gap:32px;}.iv-texto h2{font-size:32px;}}
+@media (max-width:640px){.inst-video{padding:48px 20px;}.iv-texto h2{font-size:28px;}}
 .metodo{padding:96px 52px;background:var(--cream);}
 .metodo-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px;}
 .metodo-top h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--navy);line-height:1.2;}
@@ -1302,6 +1314,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="metodo-nota">
     <p><strong>O que pedimos de você: abrir os números.</strong> Não precisa estar tudo organizado. Juntar e arrumar as informações de vendas, caixa e rotina faz parte do nosso trabalho na etapa 2.</p>
     <a class="btn-burg" href="#contato">AGENDAR MEU DIAGNÓSTICO</a>
+  </div>
+</section>
+
+<!-- VÍDEO INSTITUCIONAL -->
+<section class="inst-video" id="video-tonus" aria-labelledby="iv-title">
+  <div class="iv-wrap">
+    <div class="iv-texto">
+      <div class="eyebrow" aria-hidden="true">A Tonus em vídeo</div>
+      <h2 id="iv-title">Conheça a Tonus antes da primeira conversa.</h2>
+      <p>Quem somos, como trabalhamos e por que a gente fica ao lado do seu negócio, em vez de entregar um relatório e sumir.</p>
+      <a class="iv-cta" href="#contato">AGENDAR MEU DIAGNÓSTICO →</a>
+    </div>
+    <div class="iv-player">
+      <button type="button" class="vh-player" id="ivPlayer" data-id="ZR206tQdvps" data-titulo="Vídeo institucional da Tonus Consultoria" aria-label="Assistir ao vídeo institucional da Tonus Consultoria" style="background-image:url(https://i.ytimg.com/vi/ZR206tQdvps/hqdefault.jpg)">
+        <span class="vh-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#1B3A5C" d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -2518,6 +2547,22 @@ const VIDEOS = [
   });
   if(CANAL_YOUTUBE){ var c=document.getElementById('vhCanal'); c.href=CANAL_YOUTUBE; c.hidden=false; }
   sec.hidden=false;
+})();
+</script>
+<script>
+/* ══ VÍDEO INSTITUCIONAL — carrega o YouTube só no clique ══ */
+(function(){
+  var b=document.getElementById('ivPlayer'); if(!b) return;
+  var img=new Image(); img.onload=function(){ if(img.naturalWidth>200) b.style.backgroundImage='url(https://i.ytimg.com/vi/'+b.dataset.id+'/maxresdefault.jpg)'; };
+  img.src='https://i.ytimg.com/vi/'+b.dataset.id+'/maxresdefault.jpg';
+  b.addEventListener('click',function(){
+    if(b.querySelector('iframe')) return;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0&modestbranding=1';
+    f.title=b.dataset.titulo; f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen=true;
+    b.innerHTML=''; b.style.cursor='default'; b.appendChild(f);
+    if(typeof gtag==='function') gtag('event','assistir_video',{video:'Institucional'});
+  });
 })();
 </script>
 <script>
