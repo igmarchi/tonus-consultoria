@@ -546,7 +546,9 @@ nav{background:var(--navy);padding:0 52px;display:flex;align-items:center;justif
 .prova-top{max-width:640px;margin-bottom:48px;}
 .prova-top h2{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--navy);line-height:1.18;margin-bottom:16px;}
 .prova-top p{color:var(--muted);font-size:15px;line-height:1.8;}
-.clientes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:rgba(27,58,92,.08);}
+.clientes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(27,58,92,.08);}
+@media (max-width:1100px){.clientes-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.clientes-grid{grid-template-columns:1fr;}}
 .prova-cliente{background:#fff;padding:36px 32px;display:grid;grid-template-columns:1fr;gap:20px;align-items:start;align-content:start;}
 .pc-logo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#0d1117;}
 .pc-nome-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
@@ -1497,6 +1499,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </div>
       </div>
     </div>
+    <div class="prova-cliente">
+      <img class="pc-logo" src="/clientes/elverli-logo.png" alt="Logo da Elverli Bolos e Doces" loading="lazy" width="120" height="120">
+      <div>
+        <div class="pc-nome-row">
+          <div class="pc-nome">Elverli — Bolos e Doces</div>
+          <a class="pc-ig" href="https://www.instagram.com/bolariaedoceselverli/" target="_blank" rel="noopener noreferrer">
+            <i class="ti ti-brand-instagram" style="font-size:12px;"></i> @bolariaedoceselverli
+          </a>
+        </div>
+        <div class="pc-local">Pirassununga, SP</div>
+        <div class="pc-tags">
+          <a href="/servicos/diagnostico-empresarial.html">Diagnóstico Empresarial</a>
+          <a href="/servicos/gestao-financeira.html">Gestão Financeira</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1504,7 +1522,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="numeros" aria-label="Números da Tonus">
   <div class="num-grid">
     <div class="num-item"><div class="num-n">90</div><div class="num-label">DIAS DE PLANO<br>COM OS SEUS NÚMEROS</div><div class="num-desc">Medindo de perto</div></div>
-    <div class="num-item"><div class="num-n">3</div><div class="num-label">NEGÓCIOS DA REGIÃO<br>EM ACOMPANHAMENTO</div><div class="num-desc">Lado a lado, todo mês</div></div>
+    <div class="num-item"><div class="num-n">4</div><div class="num-label">NEGÓCIOS DA REGIÃO<br>EM ACOMPANHAMENTO</div><div class="num-desc">Lado a lado, todo mês</div></div>
     <div class="num-item"><div class="num-n">100<span style="font-size:.45em;">km</span></div><div class="num-label">EM VOLTA DE<br>PIRASSUNUNGA</div><div class="num-desc">Presencial ou por vídeo</div></div>
     <div class="num-item num-item-google">
       <div class="num-n">5,0</div>
